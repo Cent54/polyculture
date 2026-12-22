@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polyculture</title>
+<meta name="claude:search" content="An artificial life sandbox: Lenia, Physarum slime mold, reaction-diffusion, boids, Particle Life and cellular automata (Game of Life, Brian’s brain, Larger than Life, neural automata) growing in one shared dish, simulated live on the graphics card. Paint life, food, salt and walls, stir, place whirls and pumps, set which organism feeds on or flees from which, breed new rules by eye, rewind time, and view it through six microscope optics. Looks like stained tissue under a microscope. Also: primordial particles, Turing patterns, flocking, generative art.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Six kinds of artificial life growing in one dish, simulated live on your graphics card.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Polyculture">
+<meta property="og:description" content="Six kinds of artificial life growing in one dish, simulated live on your graphics card.">
+<meta property="og:url" content="https://cent54.github.io/polyculture/">
+<meta property="og:image" content="https://cent54.github.io/polyculture/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fbfcfa' stroke='%2325203f' stroke-width='2'/%3E%3Ccircle cx='11' cy='11' r='5' fill='%23493c96'/%3E%3Ccircle cx='22' cy='13' r='4' fill='%23e09a0c'/%3E%3Ccircle cx='10' cy='22' r='4' fill='%231c8c73'/%3E%3Ccircle cx='20' cy='22' r='5' fill='%23bc1f55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Libre+Caslon+Text:ital@1&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<main id="dish" aria-label="Dish">
+  <canvas id="stage" tabindex="0" aria-label="The dish. Drag to use the selected tool, scroll to zoom, hold Space and drag to move."></canvas>
+  <div id="ring" aria-hidden="true" hidden></div>
+  <div id="quads" aria-hidden="true" hidden></div>
+  <div id="fixtures" role="group" aria-label="Fixtures"></div>
+  <div id="plots" role="group" aria-label="Plots" hidden></div>
+  <button id="following" type="button" hidden>Let go</button>
+</main>
+
+<header id="label">
+  <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="written">
+    <h1>Polyculture</h1>
+    <p id="slide-name"></p>
+    <p id="slide-note"></p>
+  </div>
+  <button id="open-slides" type="button" aria-expanded="false" aria-controls="slides">Slides</button>
+</header>
+
+<section id="slides" aria-label="Prepared slides" hidden>
+  <div class="slides-head">
+    <h2>Prepared slides</h2>
+    <button id="keep-slide" type="button">Keep this one</button>
+    <button id="close-slides" type="button" aria-label="Close slides" class="icon" data-icon="close"></button>
+  </div>
+  <div id="slide-grid"></div>
+</section>
+
+<nav id="tools" aria-label="Tools"></nav>
+
+<aside id="bench" aria-label="Bench">
+  <div class="bench-top">
+    <div id="organisms" role="group" aria-label="Organisms"></div>
+    <div id="tabs" role="tablist" aria-label="Bench sections"></div>
+  </div>
+  <div id="panel" role="tabpanel" tabindex="-1"></div>
+</aside>
+
+<section id="tray" aria-label="Breeding" hidden></section>
+
+<footer id="transport" aria-label="Playback"></footer>
+
+<div id="readout">
+  <div id="scale"><i></i><span></span></div>
+  <span id="rate"></span>
+</div>
+
+<div id="company"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="trouble" role="alert" hidden></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
